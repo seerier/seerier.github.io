@@ -44,9 +44,9 @@ sections:
       columns: '1'
 
   - block: markdown
-    id: internship-experience
+    id: experience
     content:
-      title: '💼 Internship Experience'
+      title: '💼 Experience'
       subtitle: ''
       text: |-
         **Research Assistant | GRASP Lab, University of Pennsylvania**  
