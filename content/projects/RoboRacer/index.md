@@ -1,4 +1,8 @@
 ---
+# Hidden from project lists; the page still renders at its URL.
+# To list it again, delete this `build` block.
+build:
+  list: never
 title: RoboRacer Autonomous Racing (ESE 6150)
 summary: 'Autonomous racing on a 1/10-scale car: pure pursuit for Race 1, a Frenet sampling planner with MPC around moving obstacles for Race 2, plus RRT* motion planning and MPC.'
 tags:
