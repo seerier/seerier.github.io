@@ -35,9 +35,9 @@ sections:
       text: |-
         I’m broadly interested in **Robot Learning**, **Graphics** and **3D Vision**.
 
-        Currently I'm working on some intersections of computer graphics and modern robot learning.
+        Currently I'm working on **humanoid robot learning**.
 
-        During my undergrad, I worked on physically-based rendering and light transport simulation. At that time, my dream was to create a virtual world with accurate physics and geometry.
+        During my undergrad, I worked on computer graphics, especially light transport simulation. At that time, my dream was to create a virtual world with accurate physics and geometry.
 
         Now, I want to help robots better understand the **physics and geometry** of the world, whether through simulation or beyond it.
     design:

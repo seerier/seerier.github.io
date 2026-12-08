@@ -46,8 +46,8 @@ profiles:
 
 interests:
   - Robot Learning
-  - 3D Vision
   - Computer Graphics
+  - 3D Vision
 
 education:
 
@@ -112,4 +112,4 @@ awards: []
 ---
 
 
-I’m Gaoxiang Zhao, a Master’s student in Robotics at the University of Pennsylvania. I currently work with Prof. Lingjie Liu on Graphics and Robot Learning. My broader research interests include Robotics, Computer Graphics, and Computer Vision.
+I’m Gaoxiang Zhao, a Master’s student in Robotics at the University of Pennsylvania. I currently work with Prof. Lingjie Liu on Humanoid Robot Learning. My broader research interests include Robotics, Computer Graphics, and Computer Vision.
