@@ -1,0 +1,108 @@
+{{/*
+  Site override of the Hugo Blox `citation` view (blox-tailwind), used by the
+  home Publications block and the /publications/ index page.
+
+  Change from the theme: when an item has `featured_video` (URL) or a featured
+  image, the entry is drawn as a card in the same width and style as the
+  Selected Projects cards (65ch column on the home page; with `design.wide_cards`,
+  the Selected Projects page width): the media full width on top, the
+  citation text and link buttons below. The citation text and buttons are the
+  theme's, unchanged. The video stays unloaded (preload="none", poster only)
+  until it scrolls into view, then plays muted in a loop, and pauses when it
+  leaves the view, so visitors who never reach it do not download it.
+*/}}
+{{ $item := .item }}
+{{ $has_attachments := partial "functions/has_attachments" $item }}
+{{ $video := $item.Params.featured_video }}
+{{ $image := partial "functions/get_featured_image.html" $item }}
+{{ $has_media := or $video $image }}
+{{/* `design.wide_cards` (see citation--start.html): full width of the Projects-page container. */}}
+{{ $wide := .page.design.wide_cards }}
+
+{{ if $has_media }}
+<div class="pub-list-item view-citation {{ if $wide }}w-full{{ else }}container max-w-[65ch] mx-auto mb-6{{ end }}">
+  <div class="bg-white/90 dark:bg-zinc-900/90 rounded-2xl ring-1 ring-zinc-900/5 dark:ring-white/10 shadow-lg overflow-hidden">
+    <a href="{{ $item.RelPermalink }}" class="block aspect-video overflow-hidden bg-zinc-100 dark:bg-zinc-800" aria-label="{{ $item.Title | plainify }}">
+      {{ if $video }}
+        <video class="js-pub-video w-full h-full object-cover" src="{{ $video }}"
+               {{ with $image }}poster="{{ (.Fill "1280x720 Center").RelPermalink }}"{{ end }}
+               muted loop playsinline preload="none"></video>
+      {{ else }}
+        {{ $thumb := $image.Fill "1280x720 Center" }}
+        <img class="w-full h-full object-cover" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ $item.Title | plainify }}">
+      {{ end }}
+    </a>
+    <div class="p-6 sm:p-8">
+{{ else }}
+<div class="pub-list-item view-citation" style="margin-bottom: 1rem">
+{{ end }}
+
+  <i class="far fa-file-alt pub-icon" aria-hidden="true"></i>
+
+  {{/* APA Style */}}
+  {{ if eq (site.Params.publications.citation_style | default "apa") "apa" }}
+
+  <span class="article-metadata li-cite-author">
+    {{ partial "page_metadata_authors" $item }}
+  </span>
+  ({{- $item.Date.Format "2006" -}}).
+  <a href="{{ $item.RelPermalink }}" class="underline">{{ $item.Title }}</a>.
+  {{ if $item.Params.publication_short }}
+    {{- $item.Params.publication_short | markdownify -}}.
+  {{ else if $item.Params.publication }}
+    {{- $item.Params.publication | markdownify -}}.
+  {{ end }}
+
+  {{ if $has_attachments }}
+  <div class="flex flex-wrap space-x-3">
+    {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+  </div>
+  {{ end }}
+
+  {{/* MLA Style */}}
+  {{ else }}
+
+  <span class="article-metadata li-cite-author">
+    {{ partial "page_metadata_authors" $item }}.
+  </span>
+  <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>.
+  {{ if $item.Params.publication_short }}
+    {{- $item.Params.publication_short | markdownify -}},
+  {{ else if $item.Params.publication }}
+    {{- $item.Params.publication | markdownify -}},
+  {{ end }}
+  {{- $item.Date.Format "2006" -}}.
+
+  {{ if $has_attachments }}
+  <div class="flex flex-wrap space-x-3">
+    {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+  </div>
+  {{ end }}
+
+  {{ end }}
+
+{{ if $has_media }}
+    </div>
+  </div>
+{{ end }}
+</div>
+
+{{ if $video }}
+<script>
+  (function () {
+    var videos = document.querySelectorAll('video.js-pub-video:not([data-observed])');
+    if (!videos.length) return;
+    if (!('IntersectionObserver' in window)) {
+      videos.forEach(function (v) { v.setAttribute('data-observed', ''); v.play().catch(function () {}); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.play().catch(function () {}); }
+        else { e.target.pause(); }
+      });
+    }, { threshold: 0.25 });
+    videos.forEach(function (v) { v.setAttribute('data-observed', ''); io.observe(v); });
+  })();
+</script>
+{{ end }}

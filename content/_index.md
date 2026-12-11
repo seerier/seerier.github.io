@@ -43,6 +43,18 @@ sections:
     design:
       columns: '1'
 
+  - block: collection
+    id: publications
+    content:
+      title: 'Publications'
+      filters:
+        folders:
+          - publications
+      # 0 = show all publications (the block defaults to 5)
+      count: 0
+    design:
+      view: citation
+
   - block: markdown
     id: experience
     content:

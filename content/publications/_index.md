@@ -1,18 +1,29 @@
 ---
-# Section hidden until it has real content. To publish it, delete this
-# `build` block; the example pages inside stay hidden on their own.
-build:
-  render: never
-  list: never
-  publishResources: false
-title: Publications
+# Dedicated Publications index page, built the same way as the Selected
+# Projects page (content/projects/_index.md). The example pages inside this
+# folder stay hidden on their own.
+title: 'Publications'
+date: 2026-12-10
+type: landing
 cms_exclude: true
 
-# View.
-view: citation
+design:
+  # Section spacing
+  spacing: '5rem'
 
-# Optional header image (relative to `static/media/` folder).
-banner:
-  caption: ''
-  image: 'icon.png'
+# Page sections
+sections:
+  - block: collection
+    content:
+      title: Publications
+      filters:
+        folders:
+          - publications
+      # 0 = show all publications (the block defaults to 5)
+      count: 0
+    design:
+      view: citation
+      # Same card size as the Selected Projects page (site override in
+      # layouts/_partials/views/citation--start.html and citation.html).
+      wide_cards: true
 ---

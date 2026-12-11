@@ -1,0 +1,15 @@
+{{/*
+  Site override of the Hugo Blox `citation--start` wrapper (blox-tailwind).
+  With `design.wide_cards: true` on the collection block (the /publications/
+  index page), the list uses the same container as the Selected Projects page
+  (article-grid view, max-w-screen-lg), so the cards there are the same size.
+  Without it (the home Publications block), this is the theme's wrapper.
+*/}}
+{{ if .page.design.wide_cards }}
+<div class="container px-8 mx-auto xl:px-5 py-5 lg:py-8 max-w-screen-lg">
+  <div class="grid gap-10">
+{{ else }}
+{{/* Left alignment / width is set so that multiple blocks with this view & variable length content all left align. */}}
+<div class="mt-16 sm:mt-20 container max-w-3xl w-full">
+  <div class="flex flex-col space-y-3">
+{{ end }}

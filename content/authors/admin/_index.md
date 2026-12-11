@@ -22,6 +22,9 @@ superuser: true
 # Highlight the author in author lists? (true/false)
 highlight_name: true
 
+# Link for the name in publication author lists.
+website: https://seerier.github.io/
+
 # Role/position/tagline
 role: Robotics Master Student
 

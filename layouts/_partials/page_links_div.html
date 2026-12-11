@@ -1,0 +1,25 @@
+{{/* Div wrapper around page links. Hidden if page has no links. */}}
+
+{{ $built := partial "functions/build_links" (dict "page" . "is_list" 0) }}
+{{ if gt (len $built) 0 }}
+<div class="">
+  {{ partial "page_links" (dict "page" . "is_list" 0) }}
+</div>
+{{ end }}
+
+{{/*
+  Site override of the Hugo Blox partial (blox-tailwind), which only renders the
+  link buttons above. Added: an optional `featured_video` (URL) from front matter,
+  shown in the featured-image slot of single.html, which renders this partial
+  right before that slot. It autoplays muted in a loop, with the featured image
+  as its poster. Set `image.preview_only: true` on the page so the still image
+  is not shown a second time; it is still used for thumbnails and share cards.
+*/}}
+{{ with .Params.featured_video }}
+  {{ $poster := partial "functions/get_featured_image.html" $ }}
+  <div class="article-header article-container featured-image-wrapper mt-4 mb-16" style="max-width: 720px;">
+    <video class="featured-image w-full" src="{{ . }}" {{ with $poster }}poster="{{ .RelPermalink }}"{{ end }}
+           autoplay muted loop playsinline preload="auto"
+           aria-label="{{ $.Title | plainify }} video"></video>
+  </div>
+{{ end }}
