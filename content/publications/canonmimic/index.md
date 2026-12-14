@@ -48,6 +48,13 @@ reading_time: false
 # (layouts/_partials/views/citation.html).
 featured_video: https://canonmimic.github.io/static/videos/launch/canonmimic_demo_v6_web.mp4
 
+# Lighter copy of the same video for the narrow home-page card (about 655 CSS px
+# wide): 1280x720, 25 fps, no audio, H.264 CRF 26, 3.3 MB (vs 11.9 MB).
+# Made from featured_video with ffmpeg:
+#   -an -vf "scale=1280:720:flags=lanczos,fps=25" -c:v libx264 -preset veryslow
+#   -crf 26 -profile:v high -pix_fmt yuv420p -movflags +faststart
+preview_video: preview.mp4
+
 # Featured image: `featured.jpg` in this folder (poster frame of the video above).
 # preview_only: it is the video's poster, list thumbnail and share card, and is not
 # shown again on the page.

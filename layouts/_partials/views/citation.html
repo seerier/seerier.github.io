@@ -10,6 +10,7 @@
   theme's, unchanged. The video stays unloaded (preload="none", poster only)
   until it scrolls into view, then plays muted in a loop, and pauses when it
   leaves the view, so visitors who never reach it do not download it.
+  On the narrow home card, `preview_video` (if set) replaces `featured_video`.
 */}}
 {{ $item := .item }}
 {{ $has_attachments := partial "functions/has_attachments" $item }}
@@ -18,6 +19,16 @@
 {{ $has_media := or $video $image }}
 {{/* `design.wide_cards` (see citation--start.html): full width of the Projects-page container. */}}
 {{ $wide := .page.design.wide_cards }}
+{{/*
+  The narrow card (home page, at most 65ch, about 655 CSS px) plays the lighter
+  `preview_video` (a file in the publication's folder) when one is set; the
+  wide card on the index page keeps the full `featured_video`.
+*/}}
+{{ if and (not $wide) $item.Params.preview_video }}
+  {{ with $item.Resources.GetMatch $item.Params.preview_video }}
+    {{ $video = .RelPermalink }}
+  {{ end }}
+{{ end }}
 
 {{ if $has_media }}
 <div class="pub-list-item view-citation {{ if $wide }}w-full{{ else }}container max-w-[65ch] mx-auto mb-6{{ end }}">
