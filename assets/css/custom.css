@@ -6,3 +6,15 @@
 .powered-by [data-hbx="poweredby_cta"] {
   display: none;
 }
+
+/*
+  Author-note tooltips ("Equal contribution" after an author name). The theme
+  shows them with Alpine.js (x-show, hidden by [x-cloak] until Alpine starts),
+  but only loads Alpine on some pages, and not on the home page, the
+  /publications/ list or the publication page, so the tooltip never appeared.
+  Show it with CSS on hover (and on tap, via focus) instead.
+*/
+.author-notes:hover + [x-cloak],
+.author-notes:focus + [x-cloak] {
+  display: block !important;
+}
