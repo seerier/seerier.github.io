@@ -26,11 +26,13 @@ publication_short: 'arXiv preprint'
 # Abstract, verbatim from https://arxiv.org/abs/2612.17317
 abstract: 'Whole-body motion tracking serves as a core foundation for humanoid motor skills and control. Yet as humanoid hardware diversifies rapidly, existing trackers still require per-robot training, motivating a single policy that generalizes across morphologies and transfers zero-shot to unseen humanoids. Prior cross-embodiment methods train one conditioned policy on real or generated bodies to absorb all variation across robots. However, humanoids differ not only in the physical properties that govern motion, but also in arbitrary interface conventions such as action scaling, reference frames, and default poses. When left unaligned, these conventions become entangled with real dynamics, impeding zero-shot transfer to unseen humanoids. We present CanonMimic, which maps observations, actions, and body descriptions into a canonical interface where every quantity carries a consistent physical meaning across humanoids, isolating genuine physical differences. Built on this canonical interface, we combine procedural body generation across physical properties and joint layouts with a morphology-conditioned policy trained through a differentiable world model. On 16 unseen humanoids, CanonMimic reaches 94.4% zero-shot tracking success, compared with 69.9% for a morphology-conditioned baseline trained on the same bodies.'
 
-# Code is not public yet, so there is no code link.
 links:
   - type: preprint
     provider: arxiv
     id: '2612.17317'
+  - type: code
+    url: https://github.com/seerier/CanonMimic
+    icon: brands/github
   - type: project
     label: Project Page
     url: https://canonmimic.github.io
