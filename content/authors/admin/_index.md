@@ -45,6 +45,9 @@ profiles:
   - icon: brands/linkedin
     url: https://www.linkedin.com/in/gaoxiangzhao/
     label: LinkedIn
+  - icon: brands/x
+    url: https://x.com/Gaoxiang2004
+    label: X
 
 
 interests:
